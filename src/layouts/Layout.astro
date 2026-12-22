@@ -3,6 +3,8 @@ import { ViewTransitions } from "astro:transitions";
 import { SITE } from "@/config";
 import "@/styles/global.css";
 import Analytics from "@/components/Analytics.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -49,7 +51,7 @@ const ogImageType = socialImageURL.match(/\.jpe?g(?:$|\?)/i)
 ---
 
 <!doctype html>
-<html lang={SITE.lang ?? "en"} class:list={{ "scroll-smooth": scrollSmooth }}>
+<html data-theme="dark" lang={SITE.lang ?? "en"} class:list={{ "scroll-smooth": scrollSmooth }}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -120,8 +122,7 @@ const ogImageType = socialImageURL.match(/\.jpe?g(?:$|\?)/i)
       href={`${SITE.website}rss.xml`}
     />
 
-    <meta name="theme-color" content="#006cac" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#ff6b01" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#000000" />
 
     {
       // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
@@ -154,7 +155,9 @@ const ogImageType = socialImageURL.match(/\.jpe?g(?:$|\?)/i)
     <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   </head>
   <body>
+    <Header />
     <slot />
+    <Footer />
     <Analytics />
   </body>
 </html>
@@ -164,6 +167,6 @@ const ogImageType = socialImageURL.match(/\.jpe?g(?:$|\?)/i)
   body {
     margin: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
   }
 </style>

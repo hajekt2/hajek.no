@@ -6,12 +6,12 @@ This project is based on Peter Steinberger's excellent [`steipete/steipete.me`](
 
 ## Commands
 
-| Command          | Action                                      |
-| :--------------- | :------------------------------------------ |
-| `pnpm install`   | Installs dependencies                       |
-| `pnpm run dev`   | Starts local dev server at `localhost:4321` |
-| `pnpm run build` | Build the production site to `./dist/`      |
-| `pnpm run preview` | Preview the build locally                 |
+| Command            | Action                                      |
+| :----------------- | :------------------------------------------ |
+| `pnpm install`     | Installs dependencies                       |
+| `pnpm run dev`     | Starts local dev server at `localhost:4321` |
+| `pnpm run build`   | Build the production site to `./dist/`      |
+| `pnpm run preview` | Preview the build locally                   |
 
 ## Embedding videos in posts
 
@@ -26,7 +26,12 @@ Preferred workflow:
 Example:
 
 ```html
-<video controls preload="metadata" playsinline style="width: 100%; border-radius: 0.5rem; margin: 2rem 0;">
+<video
+  controls
+  preload="metadata"
+  playsinline
+  style="width: 100%; border-radius: 0.5rem; margin: 2rem 0;"
+>
   <source src="/videos/example-demo.mp4" type="video/mp4" />
   <a href="/videos/example-demo.mp4">Watch the demo video</a>
 </video>
@@ -40,6 +45,6 @@ After adding a video, run `pnpm run build` and verify:
 
 ## License
 
-Code follows the upstream MIT license. Written content in this repository is original unless otherwise noted.
-
-See [`LICENSE`](LICENSE) for the upstream license terms retained from the source project.
+Website code and code examples are MIT-licensed. Tomas Hajek reserves all rights
+to new original writing unless otherwise noted. Existing CC BY 4.0 grants remain
+in effect. See [LICENSE](LICENSE) and [upstream attribution](ATTRIBUTION.md).

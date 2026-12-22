@@ -20,24 +20,30 @@
   font-display: swap;
 }
 
-:root,
-html[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --muted: #e6e6e6;
-  --border: #ece9e9;
+:root {
+  color-scheme: dark;
+  --background: #000;
+  --foreground: #f8f8f6;
+  --secondary: #bdbdbd;
+  --accent: #fff;
+  --muted: #282828;
+  --border: #333;
+  background: var(--background);
 }
 
-html[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --muted: #343f60bf;
-  --border: #ab4b08;
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #111;
+  --secondary: #525252;
+  --accent: #000;
+  --muted: #eee;
+  --border: #ccc;
 }
 
 @theme {
+  --font-sans: "Avenir Next", "Segoe UI", "Liberation Sans", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --color-*: initial;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,49 +56,57 @@ html[data-theme="dark"] {
   * {
     @apply border-border outline-accent/75;
     scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-color: #777 transparent;
   }
-  
+
   /* View Transitions API for smooth theme switching (Safari 18+, Chrome 111+) */
   :root {
     view-transition-name: root;
   }
-  
+
   /* Apply to html element as well for better compatibility */
   html {
     view-transition-name: root;
   }
-  
+
   /* Ensure smooth transition between light and dark themes */
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.25s;
   }
-  
+
   /* Customize the transition style */
   ::view-transition-old(root) {
     animation: fade-out 0.25s ease-out;
   }
-  
+
   ::view-transition-new(root) {
     animation: fade-in 0.25s ease-out;
   }
-  
+
   @keyframes fade-out {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
   }
-  
+
   @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
-  
+
   html {
     @apply overflow-y-scroll scroll-smooth;
   }
   body {
-    @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
+    @apply flex min-h-svh flex-col bg-background font-sans text-foreground selection:bg-accent/75 selection:text-background;
   }
   a,
   button {
@@ -108,6 +122,61 @@ html[data-theme="dark"] {
   }
 }
 
-.active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-4;
+.page-heading {
+  font-size: clamp(2rem, 5vw, 2.875rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.page-description {
+  color: var(--secondary);
+  margin: 0.7rem 0 2rem;
+}
+
+.section-label,
+#about h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 700 clamp(12px, 1.5vw, 14px)/1.25 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.section-label::after,
+#about h2::after {
+  content: "";
+  flex: 1;
+  height: 6px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #aaa 17%, transparent 17% 20%, #434343 20%);
+}
+
+.prose {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.prose :is(h2, h3) {
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.prose a {
+  text-decoration-color: var(--secondary);
+  text-underline-offset: 0.2em;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+}
+
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
 }

@@ -46,8 +46,8 @@ export default defineConfig({
         short_name: "hajek.no",
         description:
           "CCM architecture, document systems, AI tools, and pragmatic engineering from Norway.",
-        theme_color: "#006cac",
-        background_color: "#fdfdfd",
+        theme_color: "#000000",
+        background_color: "#000000",
         display: "standalone",
         orientation: "portrait",
         scope: "/",

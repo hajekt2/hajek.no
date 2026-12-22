@@ -5,8 +5,6 @@ import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
 import BackButton from "@/components/BackButton.astro";
 import Datetime from "@/components/Datetime.astro";
 import EditPost from "@/components/EditPost.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import StructuredData from "@/components/StructuredData.astro";
 import Tag from "@/components/Tag.astro";
@@ -111,7 +109,6 @@ const wordCount = (post.body ?? "").split(/\s+/).length;
       readingTime
     }} 
   />
-  <Header />
   <BackButton />
   <main
     id="main-content"
@@ -123,12 +120,12 @@ const wordCount = (post.body ?? "").split(/\s+/).length;
   >
     <h1
       transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-bold text-accent sm:text-3xl"
+      class="page-heading"
     >
       {title}
     </h1>
-    <div class="flex items-center justify-between gap-4 mt-2 mb-6">
-      <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-4 mt-4 mb-6">
+      <div class="flex flex-wrap items-center gap-3">
         <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
         {
           readingTime && (
@@ -219,7 +216,6 @@ const wordCount = (post.body ?? "").split(/\s+/).length;
       }
     </div>
   </main>
-  <Footer />
 </Layout>
 
 <script is:inline data-astro-rerun>

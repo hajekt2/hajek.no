@@ -1,65 +1,71 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { SITE } from "@/config";
 import { getPath } from "@/utils/getPath";
 import { calculateReadingTime } from "@/utils/readingTime";
 import { slugifyStr } from "@/utils/slugify";
-import Datetime from "./Datetime.astro";
 
 export interface Props extends CollectionEntry<"blog"> {
-  variant?: "h2" | "h3";
-  showImage?: boolean;
+  variant?: "h2" | "h3" | "h4";
 }
 
-const { variant = "h2", data, id, filePath, body, showImage = true } = Astro.props;
-
+const { variant: Heading = "h2", data, id, filePath, body } = Astro.props;
 const { title, description, pubDatetime, modDatetime, timezone, heroImage } = data;
-const readingTime = calculateReadingTime(body ?? "");
-
-const headerProps = {
-  style: { viewTransitionName: slugifyStr(title) },
-  class: "text-lg font-medium decoration-dashed hover:underline",
-};
+const updated = modDatetime && modDatetime > pubDatetime;
+const date = updated ? modDatetime : pubDatetime;
 ---
 
-<li class="my-8">
-  <div>
-    <a
-      href={getPath(id, filePath)}
-      class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
-    >
-      {
-        variant === "h2" ? (
-          <h2 {...headerProps}>{title}</h2>
-        ) : (
-          <h3 {...headerProps}>{title}</h3>
-        )
-      }
-    </a>
-    <div class="flex items-center gap-3 mb-3">
-      <Datetime {pubDatetime} {modDatetime} {timezone} />
-      <span class="text-sm italic opacity-80">• {readingTime}</span>
+<li>
+  <a href={getPath(id, filePath)}>
+    <div class="metadata">
+      <time datetime={date.toISOString()}>
+        {updated && "Updated "}
+        {date.toLocaleDateString("en-GB", {
+          day: "2-digit", month: "short", year: "numeric", timeZone: timezone || SITE.timezone,
+        })}
+      </time>
+      <span>{calculateReadingTime(body ?? "")}</span>
     </div>
-    <div class="flex gap-4 items-start">
-      {showImage && heroImage && (
-        <a 
-          href={getPath(id, filePath)}
-          class="flex-shrink-0 hidden sm:block group"
-        >
-          <Image
-            src={heroImage}
-            alt={title}
-            width={140}
-            height={79}
-            class="rounded shadow-sm transition-all duration-200 group-hover:shadow-md group-hover:scale-105 object-cover"
-            format="webp"
-            quality={80}
-            loading="lazy"
-            densities={[1, 2]}
-          />
-        </a>
+    <div class="summary">
+      <div>
+        <Heading transition:name={slugifyStr(title)}>{title}</Heading>
+        <p>{description}</p>
+      </div>
+      {heroImage && (
+        <Image src={heroImage} alt="" width={140} height={79} format="webp"
+          densities={[1, 2]} loading="lazy" class="hidden rounded sm:block" />
       )}
-      <p class="opacity-80 flex-1">{description}</p>
     </div>
-  </div>
+  </a>
 </li>
+
+<style>
+  li + li { border-top: 1px solid var(--border); }
+  a { display: block; padding: 1.3rem 0; }
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    color: var(--secondary);
+    font: 12px/1.4 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+  }
+  .summary {
+    display: flex;
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: .5rem;
+    overflow-wrap: anywhere;
+  }
+  .summary img { flex-shrink: 0; object-fit: cover; aspect-ratio: 16/9; }
+  .summary :is(h2, h3, h4) {
+    font-weight: 700;
+    font-size: clamp(1.125rem, 3vw, 1.375rem);
+    letter-spacing: -.025em;
+    line-height: 1.25;
+  }
+  a:hover :is(h2, h3, h4) { text-decoration: underline; text-underline-offset: .2em; }
+  p { color: var(--secondary); margin-top: .4rem; }
+</style>

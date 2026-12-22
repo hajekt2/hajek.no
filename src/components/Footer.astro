@@ -1,24 +1,40 @@
 ---
-import Hr from "./Hr.astro";
-import Socials from "./Socials.astro";
+import { SITE } from "@/config";
 
-export interface Props {
-  noMarginTop?: boolean;
-}
-
-const { noMarginTop = false } = Astro.props;
+const home = Astro.url.pathname === "/";
 ---
 
-<footer class:list={["w-full", { "mt-auto": !noMarginTop }]}>
-  <Hr noPadding />
-  <div
-    class="flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4"
-  >
-    <Socials centered />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <a href="https://github.com/hajekt2/hajek.no" target="_blank" rel="noopener noreferrer" class="hover:text-accent">
-        Steal this post ➜ CC BY 4.0 · Code MIT
-      </a>
-    </div>
-  </div>
+<footer class:list={{ home }}>
+  <span>&copy; {new Date().getFullYear()} {SITE.author}</span>
+  {SITE.lightAndDarkMode && (
+    <button id="theme-btn" type="button">
+      <span class="dark:hidden">Dark mode</span>
+      <span class="hidden dark:inline">Light mode</span>
+    </button>
+  )}
 </footer>
+
+<style>
+  footer {
+    width: min(100% - 2rem, 46rem);
+    margin-top: auto;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  .home {
+    width: min(88%, 1091px);
+    max-width: none;
+    padding: 0 0 3%;
+    border: none;
+  }
+
+  button { padding-block: .5rem; }
+  button:hover { text-decoration: underline; }
+</style>

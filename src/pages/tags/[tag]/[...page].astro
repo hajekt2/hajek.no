@@ -2,8 +2,6 @@
 import { getCollection } from "astro:content";
 import type { GetStaticPathsOptions } from "astro";
 import Card from "@/components/Card.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
 import Pagination from "@/components/Pagination.astro";
 import { SITE } from "@/config";
 import Layout from "@/layouts/Layout.astro";
@@ -36,7 +34,6 @@ const pageSuffix = page.currentPage > 1 ? ` - Page ${page.currentPage}` : "";
   title={`${tagName} Articles${pageSuffix} | ${SITE.title}`}
   description={`Articles by Tomas Hajek about ${tagName}${page.currentPage > 1 ? `, page ${page.currentPage}` : ""}.`}
 >
-  <Header />
   <Main
     pageTitle={[`Tag:`, `${tagName}`]}
     titleTransition={tag}
@@ -50,5 +47,4 @@ const pageSuffix = page.currentPage > 1 ? ` - Page ${page.currentPage}` : "";
 
   <Pagination {page} />
 
-  <Footer noMarginTop={page.lastPage > 1} />
 </Layout>

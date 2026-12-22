@@ -2,8 +2,6 @@
 import { getCollection } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Card from "@/components/Card.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
 import Pagination from "@/components/Pagination.astro";
 import { SITE } from "@/config";
 import Layout from "@/layouts/Layout.astro";
@@ -29,7 +27,6 @@ const pageDescription =
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
-  <Header />
   <Main pageTitle="Posts" pageDesc="All the articles I've posted.">
     <ul>
       {page.data.map((data) => <Card {...data} />)}
@@ -38,5 +35,4 @@ const pageDescription =
 
   <Pagination {page} />
 
-  <Footer noMarginTop={page.lastPage > 1} />
 </Layout>

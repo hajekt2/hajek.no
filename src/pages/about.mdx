@@ -4,15 +4,34 @@ title: "About"
 description: "I am a lead architect, CCM specialist, co-founder of Xper Consulting, and builder of CCMForge in Norway."
 ---
 
+import portrait from "@/assets/images/panorama-portrait.png";
+import Socials from "@/components/Socials.astro";
+
 <div class="flex flex-col md:flex-row gap-8 items-start">
-  <div class="w-full md:w-auto md:flex-shrink-0 md:max-w-[281px]">
-    <img src="/tomas-hajek-profile.png" alt="Tomas Hajek" class="w-full h-auto rounded-lg" />
+  <div class="w-36 md:w-48 shrink-0">
+    <img
+      src={portrait.src}
+      width={portrait.width}
+      height={portrait.height}
+      alt="Tomas Hajek"
+      class="w-full h-auto rounded-full"
+    />
   </div>
   <div class="flex-1 min-w-0">
     <p>I build document systems, CCM platforms, and AI tools.</p>
-    <p>Most of my work is behind the documents people receive from banks, insurers, and public services. I work with OpenText Exstream, Quadient Inspire, Java, cloud infrastructure, and the integrations that keep document production running.</p>
-    <p>I live in Nittedal, Norway. I split my time between architecture, consulting, and tools for document generation, accessibility, validation, and quality control.</p>
-    <p>I use this site to write down what I build, what breaks, and what I learn from document systems and AI.</p>
+    <p>
+      Most of my work is behind the documents people receive from banks, insurers, and public
+      services. I work with OpenText Exstream, Quadient Inspire, Java, cloud infrastructure, and the
+      integrations that keep document production running.
+    </p>
+    <p>
+      I live in Nittedal, Norway. I split my time between architecture, consulting, and tools for
+      document generation, accessibility, validation, and quality control.
+    </p>
+    <p>
+      I use this site to write down what I build, what breaks, and what I learn from document
+      systems and AI.
+    </p>
   </div>
 </div>
 
@@ -48,9 +67,9 @@ Useful links:
 ## GitHub activity
 
 <div class="bg-secondary p-0 rounded-lg">
-  <img 
-    src="https://ghchart.rshah.org/hajekt2" 
-    alt="Tomas Hajek's GitHub Contribution Graph" 
+  <img
+    src="https://ghchart.rshah.org/hajekt2"
+    alt="Tomas Hajek's GitHub Contribution Graph"
     class="w-full"
     style="max-width: 100%; height: auto;"
     loading="lazy"
@@ -62,3 +81,5 @@ Useful links:
 ## Contact
 
 For consulting work, document engineering, or questions about these products, use the links below.
+
+<Socials centered />
