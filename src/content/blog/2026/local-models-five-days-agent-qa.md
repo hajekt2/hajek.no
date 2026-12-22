@@ -16,6 +16,8 @@ I gave two local models five days to break a live web app.
 
 I expected them to give up on the first screen. The app is a design editor where you build document templates, and that is the part where I would not trust someone new on the team for a week. My guess was that they would lose the thread and wait for instructions.
 
+![The template editor with an insurance cover letter open in the editor. A notice at the top says another user is editing the same draft and offers to continue in view-only mode or take over.](/assets/img/2026/local-models-five-days-agent-qa/design-editor-session.png)
+
 They did not. They tested table configurations with headers and column spans. They typed a 256-character template name. They set the browser to 400% zoom and went through the page again. Those are the inputs a human tester stops trying after the third odd case.
 
 161 sessions across DeepSeek V4.1 Flash and Qwen 3.8 Flash, 284 findings. Afterwards I sampled the reports to see how much was noise. About 95% of what I checked was real: two reproductions, a screenshot or a response body, and then my own check.
