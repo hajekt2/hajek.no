@@ -1,7 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { Resvg } from "@resvg/resvg-js";
-import postOgImage from "./og-templates/post";
-import siteOgImage from "./og-templates/site";
+import { SITE } from "@/config";
+import ogCard from "./og-templates/card";
 
 function svgBufferToPngBuffer(svg: string) {
   const resvg = new Resvg(svg);
@@ -10,11 +10,14 @@ function svgBufferToPngBuffer(svg: string) {
 }
 
 export async function generateOgImageForPost(post: CollectionEntry<"blog">) {
-  const svg = await postOgImage(post);
+  const svg = await ogCard({ title: post.data.title });
   return svgBufferToPngBuffer(svg);
 }
 
 export async function generateOgImageForSite() {
-  const svg = await siteOgImage();
+  const svg = await ogCard({
+    title: SITE.title,
+    subtitle: "CCM architecture, document systems and AI tools",
+  });
   return svgBufferToPngBuffer(svg);
 }

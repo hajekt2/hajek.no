@@ -29,13 +29,16 @@ interface Site {
   timezone: string;
 }
 
+// Bump when the social card design changes. X caches card images by URL.
+export const OG_IMAGE_VERSION = 2;
+
 export const SITE: Site = {
   website: "https://hajek.no/",
   author: "Tomas Hajek",
   profile: "https://hajek.no/about",
   desc: "Tomas Hajek designs document systems, accessible PDF workflows, and AI tools for Customer Communication Management from Norway.",
   title: "Tomas Hajek",
-  ogImage: "og.png",
+  ogImage: `og.png?v=${OG_IMAGE_VERSION}`,
   lightAndDarkMode: true,
   postPerIndex: 3,
   postPerPage: 10,
